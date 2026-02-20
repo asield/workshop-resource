@@ -1,0 +1,23 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: hola-workshop-s2i
+spec:
+  source:
+    git:
+      uri: https://github.com/asield/s2i-workshop.git
+      ref: main
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        name: 'nodejs:18-ubi8'
+        namespace: openshift
+  output:
+    to:
+      kind: ImageStreamTag
+      name: 'hola-workshop:s2i'
+  triggers:
+    - type: ConfigChange
+    - type: ImageChange
